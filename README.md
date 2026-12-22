@@ -23,3 +23,6 @@ Requires Node.js and npm.
 ## My thoughts
 
 1. About the starting scene: I chose to store startSceneId on story and not as a boolean on the scene because it's prone to mistake if a programmer mistakenly sets isStartScene to true on 2 different scenes that would create confusion
+
+2. Backend concerns are separated since I suspected that if I don't separate them, server.js would get really big and messy to handle bugs. Here's the flow: server.js -> router -> controller -> service.
+There is a custom error handler to make the error hanlding uniform throughout the application
