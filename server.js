@@ -10,6 +10,6 @@ app.get("/",(req,res)=>{
     res.send("Server is running")
 })
 
-const PORT=3000
+const PORT=process.env.PORT
 
 app.listen(PORT,()=>console.log(`App running on port ${PORT}`))
