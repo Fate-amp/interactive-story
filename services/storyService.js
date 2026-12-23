@@ -32,3 +32,9 @@ export async function deleteStoryFromDatabase(id){
     },
   })
 }
+
+export async function findStoryScenes(id){
+  return prisma.scene.findMany({
+    where:{storyId:id}
+  })
+}
