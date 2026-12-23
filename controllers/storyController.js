@@ -3,6 +3,7 @@ import {
   createStoryInDatabase,
   findStoryById,
   updateStoryInDatabase,
+  deleteStoryFromDatabase
 } from "../services/storyService.js";
 import throwAppError from "../utils/appError.js";
 export async function getStories(req, res) {
@@ -77,4 +78,17 @@ export async function updateStory(req, res) {
     summary: summary,
   });
   res.status(200).json(updatedStory);
+}
+
+export async function deleteStory(req, res) {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Invalid story id");
+  }
+  const story = await findStoryById(id);
+  if (!story) {
+    throwAppError(404, "Story doesn't exist");
+  }
+  await deleteStoryFromDatabase(id)
+  res.status(204).end()
 }

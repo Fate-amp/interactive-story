@@ -24,3 +24,11 @@ export async function updateStoryInDatabase(id,body){
     }
     )
 }
+
+export async function deleteStoryFromDatabase(id){
+    return prisma.story.delete({
+    where: {
+      id: id,
+    },
+  })
+}
