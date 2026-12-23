@@ -4,15 +4,23 @@ export async function findAllStories() {
   return await prisma.story.findMany();
 }
 export async function findStoryById(id) {
-  return await prisma.story.findUnique({
+  return prisma.story.findUnique({
     where: {
       id: id,
     },
-  });
+  })
 }
 export async function createStoryInDatabase(body) {
-  const story = await prisma.story.create({
+  return prisma.story.create({
     data: body,
-  });
-  return story;
+  })
+}
+export async function updateStoryInDatabase(id,body){
+    return prisma.story.update({
+        where:{
+            id:id
+        },
+        data:body
+    }
+    )
 }

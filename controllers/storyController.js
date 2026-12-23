@@ -2,8 +2,9 @@ import {
   findAllStories,
   createStoryInDatabase,
   findStoryById,
+  updateStoryInDatabase,
 } from "../services/storyService.js";
-
+import throwAppError from "../utils/appError.js";
 export async function getStories(req, res) {
   const stories = await findAllStories();
   res.status(200).json(stories);
@@ -19,15 +20,11 @@ export async function getStory(req, res) {
   const id = Number(req.params.id);
 
   if (!Number.isInteger(id) || id < 1) {
-    const error = new Error("Bad request: id must be a positive integer");
-    error.statusCode = 400;
-    throw error;
+    throwAppError(400, "Bad request: id must be a positive integer");
   }
   const story = await findStoryById(id);
   if (!story) {
-    const error = new Error("Story doesn't exist");
-    error.statusCode = 404;
-    throw error;
+    throwAppError(404, "Story doesn't exist");
   }
   res.status(200).json(story);
 }
@@ -38,15 +35,11 @@ export async function createStory(req, res) {
   // input validation
   // 1. checking if title is a string and not empty
   if (typeof title !== "string" || title.trim().length < 1) {
-    const error = new Error("Title should be a non-empty string");
-    error.statusCode = 400;
-    throw error;
+    throwAppError(400, "Title should be a non-empty string");
   }
   // 2. If summary is not undefined then it must be a string
   if (summary !== undefined && typeof summary !== "string") {
-    const error = new Error("Summary must be a string");
-    error.statusCode = 400;
-    throw error;
+    throwAppError(400, "Summary must be a string");
   }
   // if the input is valid, call the service
   const story = await createStoryInDatabase({
@@ -54,4 +47,34 @@ export async function createStory(req, res) {
     summary,
   });
   res.status(201).json(story);
+}
+
+export async function updateStory(req, res) {
+  const { title, summary } = req.body;
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Invalid story id");
+  }
+  const story = await findStoryById(id);
+  if (!story) {
+    throwAppError(404, "Story doesn't exist");
+  }
+  // if title exists in the body, it cannot be empty
+  if (
+    typeof title !== "undefined" &&
+    (typeof title !== "string" || title.trim().length < 1)
+  ) {
+    throwAppError(400, "Title should be a non-empty string");
+  }
+  if (
+    typeof summary !== "undefined" &&
+    (typeof summary !== "string" || title.trim().length < 1)
+  ) {
+    throwAppError(400, "Summary should be a non-empty string");
+  }
+  const updatedStory = await updateStoryInDatabase(id, {
+    title: title,
+    summary: summary,
+  });
+  res.status(200).json(updatedStory);
 }
