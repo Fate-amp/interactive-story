@@ -31,12 +31,13 @@ model Story {
 
 model Scene {
   id           Int      @id @default(autoincrement())
-  content String
+  title        String
+  content      String
+  isEnding     Boolean  @default(false)
   storyId      Int
   story        Story    @relation("StoryScenes", fields: [storyId], references: [id])
   startStory   Story?   @relation("StartScene")
   outgoingChoices Choice[] @relation("OutgoingChoices")
-  // Note for later: if no outgoing choices, we'll have to flag this as an ending
   incomingChoices Choice[] @relation("IncomingChoices")
 }
 

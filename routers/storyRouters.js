@@ -7,7 +7,8 @@ import {
   getStory,
   updateStory,
   deleteStory,
-  getStoryScenes
+  getStoryScenes,
+  createStoryScene
 } from "../controllers/storyController.js";
 
 const router = Router();
@@ -19,5 +20,6 @@ router.patch("/:id", updateStory);
 router.delete("/:id", deleteStory);
 
 router.get("/:id/scenes",getStoryScenes)
+router.post("/:id/scenes",createStoryScene)
 
 export default router;

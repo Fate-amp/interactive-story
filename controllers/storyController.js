@@ -4,7 +4,8 @@ import {
   findStoryById,
   updateStoryInDatabase,
   deleteStoryFromDatabase,
-  findStoryScenes
+  findStoryScenes,
+  createStorySceneInDatabase
 } from "../services/storyService.js";
 import throwAppError from "../utils/appError.js";
 export async function getStories(req, res) {
@@ -90,19 +91,46 @@ export async function deleteStory(req, res) {
   if (!story) {
     throwAppError(404, "Story doesn't exist");
   }
-  await deleteStoryFromDatabase(id)
-  res.status(204).end()
+  await deleteStoryFromDatabase(id);
+  res.status(204).end();
 }
 
-export async function getStoryScenes(req,res){
-  const id=Number(req.params.id)
-    if (!Number.isInteger(id) || id < 1) {
+export async function getStoryScenes(req, res) {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
     throwAppError(400, "Invalid story id");
   }
   const story = await findStoryById(id);
   if (!story) {
     throwAppError(404, "Story doesn't exist");
   }
-  const scenes=await findStoryScenes(id)
-  res.status(200).json(scenes)
+  const scenes = await findStoryScenes(id);
+  res.status(200).json(scenes);
+}
+
+export async function createStoryScene(req, res) {
+  const { title, content, isEnding } = req.body;
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Invalid story id");
+  }
+  const story = await findStoryById(id);
+  if (!story) {
+    throwAppError(404, "Story doesn't exist");
+  }
+  if (typeof isEnding !== "boolean") {
+    throwAppError(400, "isEnding must be a boolean");
+  }
+  if (typeof title !== "string" || title.trim().length < 1) {
+    throwAppError(400, "Title should be a non-empty string");
+  }
+  if (typeof content !== "string" || content.trim().length < 1) {
+    throwAppError(400, "Content should be a non-empty string");
+  }
+  const scene = await createStorySceneInDatabase(id, {
+    title: title.trim(),
+    content: content.trim(),
+    isEnding
+  });
+  res.status(201).json(scene);
 }
