@@ -9,3 +9,14 @@ export async function findSceneById(id){
         }
     )
 }
+
+export function updateSceneInDatabase(id,body){
+return prisma.scene.update(
+    {
+        where:{
+            id:id
+        },
+        data:body
+    }
+)
+}

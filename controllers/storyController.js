@@ -71,7 +71,7 @@ export async function updateStory(req, res) {
   }
   if (
     typeof summary !== "undefined" &&
-    (typeof summary !== "string" || title.trim().length < 1)
+    (typeof summary !== "string" || summary.trim().length < 1)
   ) {
     throwAppError(400, "Summary should be a non-empty string");
   }
