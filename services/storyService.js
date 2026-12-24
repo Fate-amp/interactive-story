@@ -38,6 +38,8 @@ export async function findStoryScenes(id) {
   });
 }
 
+// Note for later: storyId has to be passed but not from the user
+// so I used spread to copy the user's data and added the storyId
 export async function createStorySceneInDatabase(id, body) {
   return prisma.scene.create({
     data: {
