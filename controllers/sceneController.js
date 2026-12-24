@@ -1,7 +1,8 @@
 import {
   findSceneById,
   updateSceneInDatabase,
-  deleteSceneFromDatabase
+  deleteSceneFromDatabase,
+  createChoiceInDatabase,
 } from "../services/sceneService.js";
 import throwAppError from "../utils/appError.js";
 
@@ -59,6 +60,40 @@ export async function deleteScene(req, res) {
   if (!scene) {
     throwAppError(404, "Scene doesn't exist");
   }
-  await deleteSceneFromDatabase(id)
-  res.status(204).end()
+  await deleteSceneFromDatabase(id);
+  res.status(204).end();
+}
+
+export async function createChoice(req, res) {
+  const id = Number(req.params.id);
+  const { text, toSceneId } = req.body;
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Bad request: id must be a positive integer");
+  }
+  const scene = await findSceneById(id);
+  if (!scene) {
+    throwAppError(404, "Scene doesn't exist");
+  }
+  if (typeof text !== "string" || text.trim().length < 1) {
+    throwAppError(400, "Text must be a non-empty string");
+  }
+  if (!Number.isInteger(toSceneId) || toSceneId < 1) {
+    throwAppError(400, "toSceneId must be a positive integer");
+  }
+  const toScene = await findSceneById(toSceneId);
+  if (!toScene) {
+    throwAppError(404, "The destination scene does not exist");
+  }
+  //  Rule 1 of the project: a choice shouldn't connect scenes from different stories
+  if (scene.storyId !== toScene.storyId) {
+    throwAppError(
+      400,
+      "The scenes you're trying to connect belong to different stories",
+    );
+  }
+  const choice = await createChoiceInDatabase(id, {
+    text: text,
+    toSceneId: toSceneId,
+  });
+  res.status(201).json(choice);
 }

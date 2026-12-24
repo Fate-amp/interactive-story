@@ -30,3 +30,12 @@ export function deleteSceneFromDatabase(id){
         }
     )
 }
+
+export function createChoiceInDatabase(id,body){
+    return prisma.choice.create({
+        data:{
+            ...body,
+            fromSceneId:id
+        }
+    })
+}
