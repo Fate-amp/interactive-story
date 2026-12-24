@@ -1,9 +1,14 @@
-import {Router} from "express"
-import { getScene, updateScene } from "../controllers/sceneController.js"
+import { Router } from "express";
+import {
+  getScene,
+  updateScene,
+  deleteScene,
+} from "../controllers/sceneController.js";
 
-const router= Router()
+const router = Router();
 
-router.get("/:id",getScene)
-router.patch("/:id",updateScene)
+router.get("/:id", getScene);
+router.patch("/:id", updateScene);
+router.delete("/:id", deleteScene);
 
-export default router
+export default router;

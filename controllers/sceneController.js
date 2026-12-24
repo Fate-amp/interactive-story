@@ -1,4 +1,8 @@
-import { findSceneById, updateSceneInDatabase } from "../services/sceneService.js";
+import {
+  findSceneById,
+  updateSceneInDatabase,
+  deleteSceneFromDatabase
+} from "../services/sceneService.js";
 import throwAppError from "../utils/appError.js";
 
 export async function getScene(req, res) {
@@ -38,10 +42,23 @@ export async function updateScene(req, res) {
   if (typeof isEnding !== "undefined" && typeof isEnding !== "boolean") {
     throwAppError(400, "isEnding must be a boolean");
   }
-  const newScene=await updateSceneInDatabase(id, {
+  const newScene = await updateSceneInDatabase(id, {
     title: title,
     content: content,
     isEnding,
-  })
-  res.status(200).json(newScene)
+  });
+  res.status(200).json(newScene);
+}
+
+export async function deleteScene(req, res) {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Bad request: id must be a positive integer");
+  }
+  const scene = await findSceneById(id);
+  if (!scene) {
+    throwAppError(404, "Scene doesn't exist");
+  }
+  await deleteSceneFromDatabase(id)
+  res.status(204).end()
 }

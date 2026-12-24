@@ -20,3 +20,13 @@ return prisma.scene.update(
     }
 )
 }
+
+export function deleteSceneFromDatabase(id){
+    return prisma.scene.delete(
+        {
+            where:{
+                id:id
+            }
+        }
+    )
+}
