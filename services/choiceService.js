@@ -1,0 +1,16 @@
+import {prisma} from "../db.js"
+
+export function findChoiceById(id){
+    return prisma.choice.findUnique({
+        where:{
+            id:id
+        }
+    })
+}
+
+export function updateChoiceInDatabase(id, data) {
+  return prisma.choice.update({
+    where: { id },
+    data
+  });
+}
