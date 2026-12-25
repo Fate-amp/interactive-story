@@ -22,7 +22,11 @@ Requires Node.js and npm.
 
 ## My thoughts
 
-1. About the starting scene: I chose to store startSceneId on story and not as a boolean on the scene because it's prone to mistake if a programmer mistakenly sets isStartScene to true on 2 different scenes that would create confusion
+1. **About the starting scene:** I chose to store startSceneId on story and not as a boolean on the scene because it's prone to mistake if a programmer mistakenly sets isStartScene to true on 2 different scenes that would create confusion
 
-2. Backend concerns are separated since I suspected that if I don't separate them, server.js would get really big and messy to handle bugs. Here's the flow: server.js -> router -> controller -> service.
-There is a custom error handler to make the error hanlding uniform throughout the application
+2. **Separation of concerns:** Backend concerns are separated since I suspected that if I don't separate them, server.js would get too big and messy to handle bugs. Here's the flow: server.js -> router -> controller -> service.
+
+3. **Handling Errors and NotFound:** 
+There are 2 middlewares to handle errors and notFound states. A separate handler for notFound was added because express doesn't throw an error on notFound.It has to be handled separately  :
+
+4. **extracting API logic to api.js**: I decided to extract and reuse the fetch functionality because it didn't only involve fetch but backend errors had to be caught and handled each time, which could get verbose on the frontend.

@@ -39,3 +39,9 @@ export function createChoiceInDatabase(id,body){
         }
     })
 }
+
+export function findChoices(id){
+    return prisma.choice.findMany({
+        where:{fromSceneId:id}
+    })
+}

@@ -3,6 +3,7 @@ import {
   updateSceneInDatabase,
   deleteSceneFromDatabase,
   createChoiceInDatabase,
+  findChoices
 } from "../services/sceneService.js";
 import throwAppError from "../utils/appError.js";
 
@@ -96,4 +97,17 @@ export async function createChoice(req, res) {
     toSceneId: toSceneId,
   });
   res.status(201).json(choice);
+}
+
+export async function getChoices(req,res){
+    const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Bad request: id must be a positive integer");
+  }
+  const scene = await findSceneById(id);
+  if (!scene) {
+    throwAppError(404, "Scene doesn't exist");
+  }
+  const choices=await findChoices(id)
+  res.status(200).json(choices)
 }

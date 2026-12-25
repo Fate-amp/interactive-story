@@ -10,6 +10,8 @@ const summaryInput = document.getElementById("summary");
 const status = document.getElementById("status");
 const pageTitle = document.getElementById("page-title");
 const scenesContainer = document.getElementById("scenes-container");
+const addSceneLink = document.getElementById("add-scene-link");
+
 if (storyId) {
   pageTitle.textContent = "Edit story";
 } else {
@@ -22,7 +24,8 @@ async function loadStoryEditor() {
   try {
     if (storyId) {
       const story = await request(`/api/stories/${storyId}`);
-
+      addSceneLink.href = `scene-editor.html?storyId=${storyId}`;
+      addSceneLink.hidden = false;
       titleInput.value = story.title;
       summaryInput.value = story.summary ?? "";
 
@@ -42,7 +45,7 @@ async function loadStoryEditor() {
 
         const editLink = document.createElement("a");
         editLink.textContent = "Edit scene";
-        editLink.href = `scene-editor.html?id=${scene.id}`;
+        editLink.href = `scene-editor.html?id=${scene.id}&storyId=${storyId}`;
 
         sceneCard.append(titleElement, contentElement, editLink);
         scenesContainer.append(sceneCard);
@@ -75,13 +78,15 @@ async function handleFormSubmit(event) {
         body: JSON.stringify(storyData),
       });
     } else {
-      await request("/api/stories", {
+      const newStory = await request("/api/stories", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(storyData),
       });
+      window.location.href = `story-editor.html?id=${newStory.id}`;
+      return;
     }
 
     status.textContent = "Story saved successfully.";

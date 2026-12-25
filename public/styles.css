@@ -277,3 +277,139 @@ color:var(--color-text)
     transform: translate(-2px, -2px);
     box-shadow: 2px 2px 0 var(--color-border);
 }
+
+/* Scene editor page styles */
+
+/* Scene form */
+#scene-form {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: var(--shadow-hard);
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#scene-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#scene-form label {
+    font-weight: bold;
+}
+
+#scene-form input[type="text"],
+#scene-form textarea {
+    background-color: var(--color-background);
+    border: 1.5px solid var(--color-border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#scene-form textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Ending checkbox */
+#scene-form > div:has(#isEnding) {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+#isEnding {
+    accent-color: var(--color-olive);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+#scene-form > div:has(#isEnding) label {
+    cursor: pointer;
+}
+
+/* Save button */
+#scene-form button {
+    align-self: flex-end;
+    background-color: var(--color-terracotta);
+    color: white;
+    border: 2px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-family: var(--font-body);
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-hard);
+}
+
+#scene-form button:hover {
+    transform: translate(-2px, -2px);
+}
+
+/* Choices section */
+#choices-section {
+    margin-top: 40px;
+}
+
+#choices-section h2 {
+    font-family: var(--font-heading);
+}
+
+/* Choices list */
+#choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Individual choice */
+.choice-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background-color: var(--color-blue);
+    border: 2px solid var(--color-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-hard);
+}
+
+.choice-card p {
+    flex: 1;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Choice buttons */
+.choice-card button {
+    appearance: none;
+    background-color: var(--color-background);
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: var(--font-body);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.choice-card button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 2px 2px 0 var(--color-border);
+}
+
+.choice-card button:last-child {
+    background-color: var(--color-rose);
+}
