@@ -1,0 +1,109 @@
+/* Color palette and font family */
+:root {
+  --color-background: #f4ebdd;
+  --color-surface: #e7ddc9;
+
+  --color-olive: #a6a77a;
+  --color-terracotta: #b9785d;
+  --color-blue: #8495a0;
+  --color-rose: #b88d91;
+
+  --color-text: #49392f;
+  --color-border: #49392f;
+
+  --shadow-hard: 4px 4px 0 #49392f;
+
+  --font-heading: Georgia, serif;
+  --font-body: "Trebuchet MS", sans-serif;
+}
+body {
+  background-color: var(--color-background);
+  padding: 16px;
+  font-family: var(--font-body);
+}
+#header-container {
+  width: 100vw;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+#app-title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+}
+#status-box{
+    display: inline-flex;
+    flex-direction: row;
+    font-size: 18px;
+    border: 3px black solid;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+#status{
+    margin-left: 8px;
+}
+
+#stories-container{
+display: flex;
+flex-direction: row;
+justify-content: center;
+flex-wrap: wrap;
+}
+.story-card{
+width: 42%;
+background-color: var(--color-olive);
+border-radius: 10px;
+border: 3px solid black;
+padding: 20px 20px;
+margin-bottom: 16px;
+margin-right: 10px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+}
+/* the 4 story card colors */
+.story-card--olive {
+  background-color: #A6A77A;
+}
+
+.story-card--blue {
+  background-color: #8495A0;
+}
+
+.story-card--rose {
+  background-color: #B88D91;
+}
+
+.story-card--parchment {
+  background-color: #E7DDC9;
+}
+.story-title{
+    text-decoration: none;
+    color: black;
+font-weight: 600;
+font-size: 20px;
+}
+.story-summary{
+    font-weight: 400;
+    font-size: 16px;
+}
+.read-button{
+  appearance: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 3px solid black;
+  padding:5px;
+  border-radius: 8px;
+  display: inline-block;
+  width: 100px;
+}
+
+.read-button a{
+text-decoration: none;
+color:black
+}
