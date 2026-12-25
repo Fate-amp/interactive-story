@@ -22,7 +22,7 @@ body {
   font-family: var(--font-body);
 }
 #header-container {
-  width: 100vw;
+  width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: center;
@@ -89,7 +89,15 @@ font-size: 20px;
     font-weight: 400;
     font-size: 16px;
 }
-.read-button{
+
+.button-container{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.edit-read-button{
   appearance: none;
   background: none;
   padding: 0;
@@ -101,9 +109,12 @@ font-size: 20px;
   border-radius: 8px;
   display: inline-block;
   width: 100px;
+  margin-left: 5px;
+  height: 40px;
 }
 
-.read-button a{
+.edit-read-button a{
 text-decoration: none;
 color:black
 }
+

@@ -19,19 +19,40 @@ async function loadStories() {
         );
         const titleElement = document.createElement("p");
         titleElement.textContent = story.title;
-        titleElement.classList.add("story-title")
+        titleElement.classList.add("story-title");
+
         const summaryElement = document.createElement("p");
-        summaryElement.classList.add("story-summary")
+        summaryElement.classList.add("story-summary");
         summaryElement.textContent = story.summary;
-        const button=document.createElement("button")
-        button.classList.add("read-button")
-        const link=document.createElement("a")
-        link.textContent="Read story"
-        link.href = `player.html?id=${story.id}`;
-        button.append(link)
-        cardElement.append(titleElement);
-        cardElement.append(summaryElement)
-        cardElement.append(button)
+        const buttonContainer = document.createElement("div");
+buttonContainer.classList.add("button-container");
+        // Read button
+        const readButton = document.createElement("button");
+        readButton.classList.add("edit-read-button");
+
+        const readLink = document.createElement("a");
+        readLink.textContent = "Read story";
+        readLink.href = `player.html?id=${story.id}`;
+        readButton.append(readLink);
+
+        // Edit button
+        const editButton = document.createElement("button");
+        editButton.classList.add("edit-read-button");
+
+        const editLink = document.createElement("a");
+        editLink.textContent = "Edit story";
+        editLink.href = `story-editor.html?id=${story.id}`;
+        editButton.append(editLink);
+        buttonContainer.append(readButton,
+          editButton)
+
+        // Add everything to the card
+        cardElement.append(
+          titleElement,
+          summaryElement,
+          buttonContainer
+        );
+
         storiesContainer.append(cardElement);
       });
     }
