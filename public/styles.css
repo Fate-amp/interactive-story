@@ -1,3 +1,6 @@
+*{
+    color: var(--color-text);
+}
 /* Color palette and font family */
 :root {
   --color-background: #f4ebdd;
@@ -33,29 +36,51 @@ body {
     font-family: var(--font-heading);
     font-weight: 500;
 }
-#status-box{
-    display: inline-flex;
-    flex-direction: row;
-    font-size: 18px;
-    border: 3px black solid;
-    padding: 5px 10px;
-    border-radius: 10px;
-}
-#status{
-    margin-left: 8px;
+#status-box {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--color-border);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  box-shadow: 2px 2px 0 var(--color-border);
 }
 
+#status {
+  margin-left: 8px;
+}
+#create-story-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+#create-story-btn{
+    text-decoration: none;
+    appearance: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 3px solid var(--color-text);
+  padding:8px;
+  border-radius: 8px;
+  font-weight: 800;
+  background-color: var(--color-terracotta);
+}
 #stories-container{
 display: flex;
 flex-direction: row;
-justify-content: center;
+justify-content: space-between;
 flex-wrap: wrap;
 }
 .story-card{
 width: 42%;
 background-color: var(--color-olive);
 border-radius: 10px;
-border: 3px solid black;
+border: 3px solid var(--color-text);
 padding: 20px 20px;
 margin-bottom: 16px;
 margin-right: 10px;
@@ -81,7 +106,7 @@ justify-content: space-between;
 }
 .story-title{
     text-decoration: none;
-    color: black;
+    color: var(--color-text);
 font-weight: 600;
 font-size: 20px;
 }
@@ -104,7 +129,7 @@ font-size: 20px;
   font: inherit;
   color: inherit;
   cursor: pointer;
-  border: 3px solid black;
+  border: 3px solid var(--color-text);
   padding:5px;
   border-radius: 8px;
   display: inline-block;
@@ -115,6 +140,137 @@ font-size: 20px;
 
 .edit-read-button a{
 text-decoration: none;
-color:black
+color:var(--color-text)
 }
 
+/* Story editor styles */
+#story-form {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow-hard);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#story-form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#story-form label {
+  font-family: var(--font-body);
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+#story-form input,
+#story-form textarea {
+  background-color: var(--color-background);
+  border: 1.5px solid var(--color-border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#story-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+#story-form button {
+  align-self: flex-end;
+  background-color: var(--color-terracotta);
+  color: white;
+  border: 2px solid var(--color-border);
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-family: var(--font-body);
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: var(--shadow-hard);
+}
+
+#story-form button:hover {
+  transform: translate(-2px, -2px);
+}
+.scenes-section {
+    margin-top: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* Scenes section */
+.scenes-section {
+    margin-top: 35px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    margin: 0;
+}
+
+#scenes-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.list-scene-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: var(--shadow-hard);
+}
+
+.scene-title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.list-scene-card p:not(.scene-title) {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.list-scene-card a {
+    align-self: flex-end;
+    text-decoration: none;
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    background-color: var(--color-olive);
+    font-weight: 600;
+}
+
+.list-scene-card a:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 2px 2px 0 var(--color-border);
+}

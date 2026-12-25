@@ -25,7 +25,7 @@ async function loadStories() {
         summaryElement.classList.add("story-summary");
         summaryElement.textContent = story.summary;
         const buttonContainer = document.createElement("div");
-buttonContainer.classList.add("button-container");
+        buttonContainer.classList.add("button-container");
         // Read button
         const readButton = document.createElement("button");
         readButton.classList.add("edit-read-button");
@@ -43,15 +43,10 @@ buttonContainer.classList.add("button-container");
         editLink.textContent = "Edit story";
         editLink.href = `story-editor.html?id=${story.id}`;
         editButton.append(editLink);
-        buttonContainer.append(readButton,
-          editButton)
+        buttonContainer.append(readButton, editButton);
 
         // Add everything to the card
-        cardElement.append(
-          titleElement,
-          summaryElement,
-          buttonContainer
-        );
+        cardElement.append(titleElement, summaryElement, buttonContainer);
 
         storiesContainer.append(cardElement);
       });
