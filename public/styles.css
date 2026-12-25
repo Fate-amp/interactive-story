@@ -36,6 +36,9 @@ body {
     font-family: var(--font-heading);
     font-weight: 500;
 }
+#app-title a{
+  text-decoration: none;
+}
 #status-box {
   display: inline-flex;
   align-items: center;

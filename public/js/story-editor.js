@@ -4,11 +4,12 @@ const params = new URLSearchParams(window.location.search);
 const storyId = params.get("id");
 
 const form = document.getElementById("story-form");
+form.addEventListener("submit", handleFormSubmit);
 const titleInput = document.getElementById("title");
 const summaryInput = document.getElementById("summary");
 const status = document.getElementById("status");
 const pageTitle = document.getElementById("page-title");
-const scenesContainer=document.getElementById("scenes-container")
+const scenesContainer = document.getElementById("scenes-container");
 if (storyId) {
   pageTitle.textContent = "Edit story";
 } else {
@@ -53,5 +54,39 @@ async function loadStoryEditor() {
     status.textContent = error.message;
   }
 }
+// Handles creation AND update
+async function handleFormSubmit(event) {
+  event.preventDefault();
 
-loadStoryEditor()
+  const storyData = {
+    title: titleInput.value,
+    summary: summaryInput.value,
+  };
+
+  status.textContent = "Saving...";
+
+  try {
+    if (storyId) {
+      await request(`/api/stories/${storyId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(storyData),
+      });
+    } else {
+      await request("/api/stories", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(storyData),
+      });
+    }
+
+    status.textContent = "Story saved successfully.";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+loadStoryEditor();
