@@ -54,7 +54,8 @@ To inspect the database in a browser, run `npx prisma studio`.
 3. **Handling Errors and NotFound:** 
 There are 2 middlewares to handle errors and notFound states. A separate handler for notFound was added because express doesn't throw an error on notFound.It has to be handled separately  :
 
-4. **extracting API logic to api.js:** I decided to extract and reuse the fetch functionality because it didn't only involve fetch but backend errors had to be caught and handled each time, which could get verbose on the frontend.
+4. **extracting API logic to api.js:** 
+I decided to extract and reuse the fetch functionality because it didn't only involve fetch but backend errors had to be caught and handled each time, which could get verbose on the frontend.
 
 5. **PlayThrough Schema design:**
 PlayThrough needs both sceneId and storyId so that validation of the rules can happen on the backend. Also, I removed cascade deletion for story and scene because I didn't want the user's progress to vanish in the middle of a story. I changed it to Restrict instead.
@@ -64,3 +65,6 @@ PlayThrough shouldn't be created when 1. the story is not there 2.the story hasn
 
 7. **Publish a story:**
 There is a separate endpoint for publishing story because there were some important validations to be done before publishing: 1. that the story has a startingScene 2. that it has any scenes at all and 3. if a scene has no choices, it has to be the ending.
+
+8. **About onDelete in relations**
+Since scenes and choices must be deleted whenever a story gets deleted, the onDelete should be a cascade here, but not when a playthrough is in process. In that case, delete should be restricted.
