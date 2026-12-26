@@ -61,6 +61,8 @@ async function loadChoices() {
 }
 
 async function deleteChoice(choiceId) {
+  status.textContent = "Deleting choice...";
+
   try {
     await request(`/api/choices/${choiceId}`, {
       method: "DELETE",
@@ -74,7 +76,9 @@ async function deleteChoice(choiceId) {
 }
 
 async function loadScenesEditor() {
-  status.textContent = "Loading scene...";
+  status.textContent = sceneId
+    ? "Loading scene..."
+    : "Preparing to create a scene...";
 
   try {
     if (sceneId) {
@@ -107,7 +111,7 @@ async function handleSceneFormSubmit(event) {
     isEnding: document.getElementById("isEnding").checked,
   };
 
-  status.textContent = "Saving scene...";
+  status.textContent = sceneId ? "Saving scene changes..." : "Creating scene...";
 
   try {
     if (sceneId) {
@@ -173,7 +177,9 @@ async function handleChoiceFormSubmit(event) {
     toSceneId: Number(destinationSelect.value),
   };
 
-  status.textContent = "Saving choice...";
+  status.textContent = editingChoiceId
+    ? "Updating choice..."
+    : "Creating choice...";
 
   try {
     if (editingChoiceId) {

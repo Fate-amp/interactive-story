@@ -51,7 +51,7 @@ async function loadStories() {
         storiesContainer.append(cardElement);
       });
     }
-    status.textContent = "Stories loaded";
+    status.textContent = "Stories loaded successfully.";
   } catch (error) {
     status.textContent = error.message;
   }

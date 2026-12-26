@@ -29,6 +29,13 @@ async function loadStoryEditor() {
   try {
     if (storyId) {
       const story = await request(`/api/stories/${storyId}`);
+      if (story.published) {
+        publishButton.textContent = "Published";
+        publishButton.disabled = true;
+      } else {
+        publishButton.textContent = "Publish story";
+        publishButton.disabled = false;
+      }
       addSceneLink.href = `scene-editor.html?storyId=${storyId}`;
       addSceneLink.hidden = false;
       titleInput.value = story.title;
@@ -42,6 +49,10 @@ async function loadStoryEditor() {
       defaultOption.textContent = "Select a starting scene";
       startSceneSelect.append(defaultOption);
 
+      if(scenes.length===0){
+        status.textContent="The story has no scenes"
+        return
+      }
       scenes.forEach((scene) => {
         const option = document.createElement("option");
         option.value = scene.id;
@@ -72,7 +83,9 @@ async function loadStoryEditor() {
       });
     }
 
-    status.textContent = "Story loaded";
+    status.textContent = storyId
+      ? "Story loaded successfully."
+      : "Ready to create a story.";
   } catch (error) {
     status.textContent = error.message;
   }
@@ -140,11 +153,13 @@ async function deleteStory() {
 deleteStoryButton.addEventListener("click", deleteStory);
 
 async function publishStory() {
-  const confirmed = window.confirm("Are you sure you want to publish this story?");
+  const confirmed = window.confirm(
+    "Are you sure you want to publish this story?",
+  );
 
   if (!confirmed) return;
 
-  status.textContent = "Publishing...";
+  status.textContent = "Publishing story...";
 
   try {
     await request(`/api/stories/${storyId}/publish`, {

@@ -9,6 +9,7 @@ export async function findStoryById(id) {
       id: id,
     },
     include:{
+      scenes:true,
       startScene:true
     }
   });

@@ -11,7 +11,9 @@ const sceneContent = document.getElementById("scene-content");
 const choicesContainer = document.getElementById("choices-container");
 
 async function startPlayer() {
-  status.textContent = "Loading story...";
+  status.textContent = playthroughId
+    ? "Loading your playthrough..."
+    : "Starting a new playthrough...";
 
   try {
     let playthrough;
@@ -53,7 +55,10 @@ function displayScene(playthrough) {
     return;
   }
 
-  status.textContent = "";
+  status.textContent =
+    scene.outgoingChoices.length > 0
+      ? "Choose a path to continue."
+      : "This scene has no available choices.";
 
   scene.outgoingChoices.forEach((choice) => {
     const button = document.createElement("button");
