@@ -32,7 +32,7 @@ async function loadStories() {
 
         const readLink = document.createElement("a");
         readLink.textContent = "Read story";
-        readLink.href = `player.html?id=${story.id}`;
+        readLink.href = `player.html?storyId=${story.id}`;
         readButton.append(readLink);
 
         // Edit button

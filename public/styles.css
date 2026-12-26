@@ -523,3 +523,91 @@ color:var(--color-text)
 #choice-form button:hover {
     transform: translate(-2px, -2px);
 }
+
+/* The player page */
+/* Player page */
+#player-section {
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+#app-title a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+/* Scene */
+#scene-container {
+    margin-top: 30px;
+    padding: 35px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-hard);
+}
+
+#scene-title {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 500;
+    text-align: center;
+    margin: 0 0 28px;
+}
+
+#scene-content {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+/* Choices */
+#choices-section {
+    margin-top: 35px;
+}
+
+#choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#choices-container button {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: var(--color-olive);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: var(--shadow-hard);
+    transition: transform 0.15s ease;
+}
+
+#choices-container button:nth-child(4n + 2) {
+    background-color: var(--color-blue);
+}
+
+#choices-container button:nth-child(4n + 3) {
+    background-color: var(--color-rose);
+}
+
+#choices-container button:nth-child(4n + 4) {
+    background-color: var(--color-terracotta);
+}
+
+#choices-container button:hover {
+    transform: translate(-2px, -2px);
+}
+
+/* Status */
+#status {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-style: italic;
+    min-height: 24px;
+}

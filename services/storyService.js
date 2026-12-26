@@ -57,6 +57,17 @@ export function createPlaythroughInDatabase({id,sceneId}){
     data:{
       storyId:id,
       sceneId:sceneId
+    },
+    include: {
+      scene: {
+        include: {
+          outgoingChoices: {
+            include: {
+              toScene: true
+            }
+          }
+        }
+      }
     }
   })
 }
