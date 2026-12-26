@@ -5,7 +5,8 @@ import {
   updateStoryInDatabase,
   deleteStoryFromDatabase,
   findStoryScenes,
-  createStorySceneInDatabase
+  createStorySceneInDatabase,
+  createPlaythroughInDatabase
 } from "../services/storyService.js";
 import throwAppError from "../utils/appError.js";
 export async function getStories(req, res) {
@@ -33,7 +34,7 @@ export async function getStory(req, res) {
 }
 
 export async function createStory(req, res) {
-  const { title, summary } = req.body;
+  const { title, summary, published } = req.body;
 
   // input validation
   // 1. checking if title is a string and not empty
@@ -44,16 +45,20 @@ export async function createStory(req, res) {
   if (summary !== undefined && typeof summary !== "string") {
     throwAppError(400, "Summary must be a string");
   }
+  if (published !== undefined && typeof published !== "boolean") {
+    throwAppError(400, "Published must be a boolean");
+  }
   // if the input is valid, call the service
   const story = await createStoryInDatabase({
     title: title.trim(),
     summary,
+    published
   });
   res.status(201).json(story);
 }
 
 export async function updateStory(req, res) {
-  const { title, summary } = req.body;
+  const { title, summary,published } = req.body;
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1) {
     throwAppError(400, "Invalid story id");
@@ -75,9 +80,13 @@ export async function updateStory(req, res) {
   ) {
     throwAppError(400, "Summary should be a non-empty string");
   }
+  if (published !== undefined && typeof published !== "boolean") {
+    throwAppError(400, "Published must be a boolean");
+  }
   const updatedStory = await updateStoryInDatabase(id, {
     title: title,
     summary: summary,
+    published
   });
   res.status(200).json(updatedStory);
 }
@@ -130,7 +139,29 @@ export async function createStoryScene(req, res) {
   const scene = await createStorySceneInDatabase(id, {
     title: title.trim(),
     content: content.trim(),
-    isEnding
+    isEnding,
   });
   res.status(201).json(scene);
+}
+
+export async function createPlaythrough(req, res) {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Invalid story id");
+  }
+  const story = await findStoryById(id);
+  if (!story) {
+    throwAppError(404, "Story not found");
+  }
+  if (!story.published) {
+    throwAppError(409, "Story hasn't been published yet");
+  }
+  if (!story.startScene) {
+    throwAppError(409, "The story doesn't have a start scene");
+  }
+  const playthrough = await createPlaythroughInDatabase({
+    id: story.id,
+    sceneId: story.startScene.id,
+  });
+  res.status(201).json(playthrough);
 }

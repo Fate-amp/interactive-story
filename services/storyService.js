@@ -8,6 +8,9 @@ export async function findStoryById(id) {
     where: {
       id: id,
     },
+    include:{
+      startScene:true
+    }
   });
 }
 export async function createStoryInDatabase(body) {
@@ -47,4 +50,13 @@ export async function createStorySceneInDatabase(id, body) {
       storyId: id,
     },
   });
+}
+
+export function createPlaythroughInDatabase({id,sceneId}){
+  return prisma.playThrough.create({
+    data:{
+      storyId:id,
+      sceneId:sceneId
+    }
+  })
 }

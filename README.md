@@ -20,7 +20,7 @@ Requires Node.js and npm.
 5. Open [http://localhost:3000](http://localhost:3000).
 
 
-## My thoughts
+## My thoughts and decisions
 
 1. **About the starting scene:** I chose to store startSceneId on story and not as a boolean on the scene because it's prone to mistake if a programmer mistakenly sets isStartScene to true on 2 different scenes that would create confusion
 
@@ -30,3 +30,9 @@ Requires Node.js and npm.
 There are 2 middlewares to handle errors and notFound states. A separate handler for notFound was added because express doesn't throw an error on notFound.It has to be handled separately  :
 
 4. **extracting API logic to api.js**: I decided to extract and reuse the fetch functionality because it didn't only involve fetch but backend errors had to be caught and handled each time, which could get verbose on the frontend.
+
+5. **PlayThrough Schema design**:
+PlayThrough needs both sceneId and storyId so that validation of the rules can happen on the backend. Also, I removed cascade deletion for story and scene because I didn't want the user's progress to vanish in the middle of a story. I changed it to Restrict instead.
+
+6. **PlayThrough backend logic**
+PlayThrough shouldn't be created when 1. the story is not there 2.the story hasn't been published and 3. there is no startingScene. Also, 3 routes seemed necessary: creating a playthrough(in storyRouter, storyController and service), fetching the latest state and connecting a choice to the playthrough(through POST)
