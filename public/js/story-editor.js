@@ -12,6 +12,7 @@ const pageTitle = document.getElementById("page-title");
 const scenesContainer = document.getElementById("scenes-container");
 const addSceneLink = document.getElementById("add-scene-link");
 const deleteStoryButton = document.getElementById("delete-story-btn");
+const startSceneSelect = document.getElementById("start-scene");
 
 if (storyId) {
   pageTitle.textContent = "Edit story";
@@ -32,7 +33,22 @@ async function loadStoryEditor() {
       summaryInput.value = story.summary ?? "";
 
       const scenes = await request(`/api/stories/${storyId}/scenes`);
+      startSceneSelect.replaceChildren();
 
+      const defaultOption = document.createElement("option");
+      defaultOption.value = "";
+      defaultOption.textContent = "Select a starting scene";
+      startSceneSelect.append(defaultOption);
+
+      scenes.forEach((scene) => {
+        const option = document.createElement("option");
+        option.value = scene.id;
+        option.textContent = scene.title;
+        startSceneSelect.append(option);
+      });
+
+      startSceneSelect.disabled = scenes.length === 0;
+      startSceneSelect.value = story.startSceneId ?? "";
       scenesContainer.replaceChildren();
 
       scenes.forEach((scene) => {
@@ -67,7 +83,11 @@ async function handleFormSubmit(event) {
     title: titleInput.value,
     summary: summaryInput.value,
   };
-
+  if (storyId) {
+    storyData.startSceneId = startSceneSelect.value
+      ? Number(startSceneSelect.value)
+      : null;
+  }
   status.textContent = "Saving...";
 
   try {
@@ -98,7 +118,7 @@ async function handleFormSubmit(event) {
 }
 async function deleteStory() {
   const confirmed = window.confirm(
-    "Are you sure you want to delete this story?"
+    "Are you sure you want to delete this story?",
   );
 
   if (!confirmed) return;

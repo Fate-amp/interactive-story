@@ -9,6 +9,8 @@ import {
   createPlaythroughInDatabase
 } from "../services/storyService.js";
 import throwAppError from "../utils/appError.js";
+import { findSceneById } from "../services/sceneService.js";
+
 export async function getStories(req, res) {
   const stories = await findAllStories();
   res.status(200).json(stories);
@@ -34,7 +36,7 @@ export async function getStory(req, res) {
 }
 
 export async function createStory(req, res) {
-  const { title, summary, published } = req.body;
+  const { title, summary } = req.body;
 
   // input validation
   // 1. checking if title is a string and not empty
@@ -45,20 +47,16 @@ export async function createStory(req, res) {
   if (summary !== undefined && typeof summary !== "string") {
     throwAppError(400, "Summary must be a string");
   }
-  if (published !== undefined && typeof published !== "boolean") {
-    throwAppError(400, "Published must be a boolean");
-  }
   // if the input is valid, call the service
   const story = await createStoryInDatabase({
     title: title.trim(),
-    summary,
-    published
+    summary
   });
   res.status(201).json(story);
 }
 
 export async function updateStory(req, res) {
-  const { title, summary,published } = req.body;
+  const { title, summary,startSceneId } = req.body;
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1) {
     throwAppError(400, "Invalid story id");
@@ -80,14 +78,31 @@ export async function updateStory(req, res) {
   ) {
     throwAppError(400, "Summary should be a non-empty string");
   }
-  if (published !== undefined && typeof published !== "boolean") {
-    throwAppError(400, "Published must be a boolean");
+    if (startSceneId !== undefined && startSceneId !== null) {
+    if (!Number.isInteger(Number(startSceneId)) || Number(startSceneId) < 1) {
+      throwAppError(400, "Invalid starting scene ID");
+    }
+
+    const scene = await findSceneById(Number(startSceneId));
+
+    if (!scene) {
+      throwAppError(404, "Starting scene doesn't exist");
+    }
+
+    if (scene.storyId !== id) {
+      throwAppError(400, "Starting scene must belong to this story");
+    }
   }
-  const updatedStory = await updateStoryInDatabase(id, {
-    title: title,
-    summary: summary,
-    published
-  });
+const updatedStory = await updateStoryInDatabase(id, {
+  title,
+  summary,
+  startSceneId:
+    startSceneId === undefined
+      ? undefined
+      : startSceneId === null
+        ? null
+        : Number(startSceneId),
+});
   res.status(200).json(updatedStory);
 }
 

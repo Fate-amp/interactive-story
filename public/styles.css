@@ -611,3 +611,37 @@ color:var(--color-text)
     font-style: italic;
     min-height: 24px;
 }
+
+/* Starting scene dropdown */
+#start-scene {
+    width: 100%;
+    padding: 12px 40px 12px 12px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--color-border);
+    margin-top: 8px;
+}
+
+/* Dropdown when focused */
+#start-scene:focus {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 3px;
+}
+
+/* Disabled dropdown */
+#start-scene:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Dropdown options */
+#start-scene option {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+}
