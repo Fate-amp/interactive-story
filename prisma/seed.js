@@ -37,6 +37,7 @@ const stories = [
       {
         title: "The Bell Chamber",
         content: "A bronze bell hangs in the chamber, its rope disappearing into the darkness above.",
+        isEnding: true,
       },
     ],
     choices: [
@@ -85,6 +86,7 @@ const stories = [
       {
         title: "The Hidden Door",
         content: "A door appears in the wall, its keyhole shaped like a crescent moon.",
+        isEnding: true,
       },
     ],
     choices: [
