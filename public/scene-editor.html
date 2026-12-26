@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -44,11 +43,30 @@
 
                 <button type="submit">Save scene</button>
             </form>
+            <button type="button" id="delete-scene-btn" hidden>
+                Delete scene
+            </button>
         </section>
 
         <section id="choices-section">
             <h2>Choices</h2>
             <div id="choices-container"></div>
+            <form id="choice-form" hidden>
+                <div>
+                    <label for="choice-text">Choice text</label>
+                    <input type="text" id="choice-text" required>
+                </div>
+
+                <div>
+                    <label for="destination">Destination scene</label>
+                    <select id="destination" required></select>
+                </div>
+
+                <button type="submit">Save choice</button>
+                <button type="button" id="cancel-choice">Cancel</button>
+            </form>
+
+            <button type="button" id="add-choice-btn" hidden>Add choice</button>
         </section>
     </main>
 </body>
