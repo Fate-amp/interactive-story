@@ -13,10 +13,12 @@ const scenesContainer = document.getElementById("scenes-container");
 const addSceneLink = document.getElementById("add-scene-link");
 const deleteStoryButton = document.getElementById("delete-story-btn");
 const startSceneSelect = document.getElementById("start-scene");
+const publishButton = document.getElementById("publish-btn");
 
 if (storyId) {
   pageTitle.textContent = "Edit story";
   deleteStoryButton.hidden = false;
+  publishButton.hidden = false;
 } else {
   pageTitle.textContent = "Create a story";
 }
@@ -136,4 +138,26 @@ async function deleteStory() {
   }
 }
 deleteStoryButton.addEventListener("click", deleteStory);
+
+async function publishStory() {
+  const confirmed = window.confirm("Are you sure you want to publish this story?");
+
+  if (!confirmed) return;
+
+  status.textContent = "Publishing...";
+
+  try {
+    await request(`/api/stories/${storyId}/publish`, {
+      method: "POST",
+    });
+
+    status.textContent = "Story published successfully.";
+    publishButton.disabled = true;
+    publishButton.textContent = "Published";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+publishButton.addEventListener("click", publishStory);
+
 loadStoryEditor();

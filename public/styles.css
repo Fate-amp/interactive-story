@@ -645,3 +645,69 @@ color:var(--color-text)
     color: var(--color-text);
     font-family: var(--font-body);
 }
+
+
+#story-form > div:last-child button:hover {
+    transform: translate(-2px, -2px);
+}
+/* Story form buttons container */
+#story-btns-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+/* Shared button style */
+#story-btns-container button {
+    padding: 10px 18px;
+    border: 2px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--color-text);
+    cursor: pointer;
+    box-shadow: var(--shadow-hard);
+    transition: transform 0.15s ease;
+}
+
+#story-btns-container button:hover {
+    transform: translate(-2px, -2px);
+}
+
+/* Save */
+#story-btns-container button[type="submit"] {
+    background-color: var(--color-olive);
+}
+
+/* Delete */
+#delete-story-btn {
+    background-color: var(--color-rose);
+}
+
+/* Publish */
+#publish-btn {
+    background-color: var(--color-blue);
+}
+
+/* Keep hidden buttons hidden */
+#story-btns-container button[hidden] {
+    display: none;
+}
+
+#story-form #story-btns-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+#story-form #story-btns-container button {
+    width: auto;
+    margin: 0;
+    flex: 0 0 auto;
+}

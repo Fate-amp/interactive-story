@@ -38,6 +38,7 @@ export async function deleteStoryFromDatabase(id) {
 export async function findStoryScenes(id) {
   return prisma.scene.findMany({
     where: { storyId: id },
+    include: { outgoingChoices: true },
   });
 }
 
@@ -70,4 +71,13 @@ export function createPlaythroughInDatabase({id,sceneId}){
       }
     }
   })
+}
+
+export function publishStoryInDatabase(id) {
+  return prisma.story.update({
+    where: { id },
+    data: {
+      published: true
+    }
+  });
 }

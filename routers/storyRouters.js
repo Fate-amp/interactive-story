@@ -9,7 +9,8 @@ import {
   deleteStory,
   getStoryScenes,
   createStoryScene,
-  createPlaythrough
+  createPlaythrough,
+  publishStory
 } from "../controllers/storyController.js";
 
 const router = Router();
@@ -20,6 +21,7 @@ router.post("/", createStory);
 router.patch("/:id", updateStory);
 router.delete("/:id", deleteStory);
 
+router.post("/:id/publish",publishStory)
 // scene related routes
 router.get("/:id/scenes",getStoryScenes)
 router.post("/:id/scenes",createStoryScene)

@@ -6,7 +6,8 @@ import {
   deleteStoryFromDatabase,
   findStoryScenes,
   createStorySceneInDatabase,
-  createPlaythroughInDatabase
+  createPlaythroughInDatabase,
+  publishStoryInDatabase,
 } from "../services/storyService.js";
 import throwAppError from "../utils/appError.js";
 import { findSceneById } from "../services/sceneService.js";
@@ -50,13 +51,13 @@ export async function createStory(req, res) {
   // if the input is valid, call the service
   const story = await createStoryInDatabase({
     title: title.trim(),
-    summary
+    summary,
   });
   res.status(201).json(story);
 }
 
 export async function updateStory(req, res) {
-  const { title, summary,startSceneId } = req.body;
+  const { title, summary, startSceneId } = req.body;
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1) {
     throwAppError(400, "Invalid story id");
@@ -78,7 +79,7 @@ export async function updateStory(req, res) {
   ) {
     throwAppError(400, "Summary should be a non-empty string");
   }
-    if (startSceneId !== undefined && startSceneId !== null) {
+  if (startSceneId !== undefined && startSceneId !== null) {
     if (!Number.isInteger(Number(startSceneId)) || Number(startSceneId) < 1) {
       throwAppError(400, "Invalid starting scene ID");
     }
@@ -93,16 +94,16 @@ export async function updateStory(req, res) {
       throwAppError(400, "Starting scene must belong to this story");
     }
   }
-const updatedStory = await updateStoryInDatabase(id, {
-  title,
-  summary,
-  startSceneId:
-    startSceneId === undefined
-      ? undefined
-      : startSceneId === null
-        ? null
-        : Number(startSceneId),
-});
+  const updatedStory = await updateStoryInDatabase(id, {
+    title,
+    summary,
+    startSceneId:
+      startSceneId === undefined
+        ? undefined
+        : startSceneId === null
+          ? null
+          : Number(startSceneId),
+  });
   res.status(200).json(updatedStory);
 }
 
@@ -179,4 +180,36 @@ export async function createPlaythrough(req, res) {
     sceneId: story.startScene.id,
   });
   res.status(201).json(playthrough);
+}
+
+export async function publishStory(req, res) {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id < 1) {
+    throwAppError(400, "Invalid story id");
+  }
+  const story = await findStoryById(id);
+  if (!story) {
+    throwAppError(404, "Story not found");
+  }
+  if (!story.startScene) {
+    throwAppError(400, "You can't publish a story without a starting scene");
+  }
+  const scenes = await findStoryScenes(id);
+
+  if (scenes.length === 0) {
+    throwAppError(400, "Cannot publish a story without scenes");
+  }
+
+  const deadEnd = scenes.find(
+    (scene) => !scene.isEnding && scene.outgoingChoices.length === 0,
+  );
+
+  if (deadEnd) {
+    throwAppError(
+      400,
+      `Scene "${deadEnd.title}" has no choices and is not an ending`,
+    );
+  }
+  const publishedStory = await publishStoryInDatabase(id);
+  res.status(200).json(publishedStory);
 }
