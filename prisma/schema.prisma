@@ -23,6 +23,7 @@ model Story {
   startSceneId Int? @unique
   // Note for later: onDelete to cascade delete
   startScene Scene? @relation("StartScene",fields:[startSceneId],references: [id],onDelete: SetNull)
+  playThroughs PlayThrough[]
 }
 // Note for later:
 // I chose to store startSceneId on story and not
@@ -40,6 +41,7 @@ model Scene {
   startStory   Story?   @relation("StartScene")
   outgoingChoices Choice[] @relation("OutgoingChoices")
   incomingChoices Choice[] @relation("IncomingChoices")
+  playThroughs PlayThrough[]
 }
 
 model Choice {
@@ -49,4 +51,15 @@ model Choice {
   fromScene   Scene  @relation("OutgoingChoices", fields: [fromSceneId], references: [id],onDelete: Cascade)
   toSceneId   Int
   toScene     Scene  @relation("IncomingChoices", fields: [toSceneId], references: [id],onDelete: Cascade)
+}
+
+model PlayThrough{
+    id          Int    @id @default(autoincrement())
+    sceneId Int
+    // Why restrit and not cascade on delete?
+    // Because then playthroughs will be lost if a story gets deleted
+    scene  Scene  @relation(fields:[sceneId],references: [id],onDelete: Restrict)
+    storyId Int
+    story Story @relation(fields:[storyId],references: [id],onDelete: Restrict)
+    createdAt DateTime @default(now())
 }

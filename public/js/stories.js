@@ -23,7 +23,7 @@ async function loadStories() {
 
         const summaryElement = document.createElement("p");
         summaryElement.classList.add("story-summary");
-        summaryElement.textContent = story.summary;
+        summaryElement.textContent = story.summary ?? "";
         const buttonContainer = document.createElement("div");
         buttonContainer.classList.add("button-container");
         // Read button
