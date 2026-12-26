@@ -457,6 +457,9 @@ color:var(--color-text)
     cursor: pointer;
     box-shadow: var(--shadow-hard);
 }
+#add-choice-btn[hidden] {
+  display: none;
+}
 
 #add-choice-btn:hover {
     transform: translate(-2px, -2px);
