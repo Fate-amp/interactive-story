@@ -6,18 +6,43 @@ A branching-story project built with Node.js, Express, Prisma, and SQLite.
 
 ## Setup
 
-Requires Node.js and npm.
+1. Install dependencies:
 
-1. Install dependencies: `npm install`
-2. Create a `.env` file in the project root containing:
-
-   ```env
-   DATABASE_URL="file:./dev.db"
+   ```powershell
+   npm install
    ```
 
-3. Generate Prisma Client and apply migrations: `npm run setup`
-4. Start the server: `npm start`
-5. Open [http://localhost:3000](http://localhost:3000).
+2. Create your local environment file from the example:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Generate Prisma Client and apply database migrations:
+
+   ```powershell
+   npm run setup
+   ```
+
+4. (Optional) Add two example stories to the database:
+
+   ```powershell
+   npm run seed
+   ```
+
+   Running the seed again skips stories with the same titles.
+
+5. Start the server:
+
+   ```powershell
+   npm start
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000).
+
+To inspect the database in a browser, run `npx prisma studio`.
+
+`.env.example` contains local development settings only. Keep private credentials in your local `.env` or your deployment provider's private environment settings.
 
 
 ## My thoughts and decisions
