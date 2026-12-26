@@ -1,8 +1,9 @@
 import {Router} from "express"
-import { getPlaythrough } from "../controllers/playThroughController.js"
+import { getPlaythrough,createChoice } from "../controllers/playThroughController.js"
 
 const router=Router()
 
 router.get("/:id",getPlaythrough)
+router.post("/:id/choices",createChoice)
 
 export default router

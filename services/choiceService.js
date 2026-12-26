@@ -2,9 +2,10 @@ import { prisma } from "../db.js";
 
 export function findChoiceById(id) {
   return prisma.choice.findUnique({
-    where: {
-      id: id,
-    },
+    where: { id },
+    include: {
+      toScene: true
+    }
   });
 }
 

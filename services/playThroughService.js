@@ -16,3 +16,23 @@ export function findPlaythroughById(id) {
     }
   });
 }
+
+export function updatePlaythroughScene(id, sceneId) {
+  return prisma.playThrough.update({
+    where: { id },
+    data: {
+      sceneId
+    },
+    include: {
+      scene: {
+        include: {
+          outgoingChoices: {
+            include: {
+              toScene: true
+            }
+          }
+        }
+      }
+    }
+  });
+}
