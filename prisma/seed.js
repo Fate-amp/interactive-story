@@ -110,7 +110,29 @@ try {
     });
 
     if (existingStory) {
-      console.log(`Skipped existing story: ${seed.title}`);
+      await prisma.$transaction(async (tx) => {
+        for (const sceneData of seed.scenes) {
+          if (typeof sceneData.isEnding !== "boolean") continue;
+
+          const result = await tx.scene.updateMany({
+            where: {
+              storyId: existingStory.id,
+              title: sceneData.title,
+            },
+            data: {
+              isEnding: sceneData.isEnding,
+            },
+          });
+
+          if (result.count !== 1) {
+            throw new Error(
+              `Expected one scene named "${sceneData.title}" in "${seed.title}", found ${result.count}.`,
+            );
+          }
+        }
+      });
+
+      console.log(`Updated seeded scenes: ${seed.title}`);
       continue;
     }
 

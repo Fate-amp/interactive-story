@@ -44,6 +44,14 @@ export async function updateChoice(req, res) {
     throwAppError(404, "The destination scene does not exist");
   }
 //   TODO: check if the choice is not connecting scenes from different stories
+const scene = await findSceneById(choice.fromSceneId);
+  if (scene.storyId !== toScene.storyId) {
+    throwAppError(
+      400,
+      "The scenes belong to different stories",
+    );
+  }
+
   const newChoice = await updateChoiceInDatabase(id, {
     text: text,
     toSceneId,
