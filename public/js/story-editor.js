@@ -11,9 +11,11 @@ const status = document.getElementById("status");
 const pageTitle = document.getElementById("page-title");
 const scenesContainer = document.getElementById("scenes-container");
 const addSceneLink = document.getElementById("add-scene-link");
+const deleteStoryButton = document.getElementById("delete-story-btn");
 
 if (storyId) {
   pageTitle.textContent = "Edit story";
+  deleteStoryButton.hidden = false;
 } else {
   pageTitle.textContent = "Create a story";
 }
@@ -78,14 +80,14 @@ async function handleFormSubmit(event) {
         body: JSON.stringify(storyData),
       });
     } else {
-      const newStory = await request("/api/stories", {
+      await request("/api/stories", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(storyData),
       });
-      window.location.href = `story-editor.html?id=${newStory.id}`;
+      window.location.href = `index.html`;
       return;
     }
 
@@ -94,4 +96,24 @@ async function handleFormSubmit(event) {
     status.textContent = error.message;
   }
 }
+async function deleteStory() {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this story?"
+  );
+
+  if (!confirmed) return;
+
+  status.textContent = "Deleting story...";
+
+  try {
+    await request(`/api/stories/${storyId}`, {
+      method: "DELETE",
+    });
+
+    window.location.href = "index.html";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+}
+deleteStoryButton.addEventListener("click", deleteStory);
 loadStoryEditor();

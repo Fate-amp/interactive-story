@@ -21,7 +21,8 @@ model Story {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   startSceneId Int? @unique
-  startScene Scene? @relation("StartScene",fields:[startSceneId],references: [id])
+  // Note for later: onDelete to cascade delete
+  startScene Scene? @relation("StartScene",fields:[startSceneId],references: [id],onDelete: SetNull)
 }
 // Note for later:
 // I chose to store startSceneId on story and not
@@ -35,7 +36,7 @@ model Scene {
   content      String
   isEnding     Boolean  @default(false)
   storyId      Int
-  story        Story    @relation("StoryScenes", fields: [storyId], references: [id])
+  story        Story    @relation("StoryScenes", fields: [storyId], references: [id],onDelete: Cascade)
   startStory   Story?   @relation("StartScene")
   outgoingChoices Choice[] @relation("OutgoingChoices")
   incomingChoices Choice[] @relation("IncomingChoices")
@@ -45,7 +46,7 @@ model Choice {
   id          Int    @id @default(autoincrement())
   text String
   fromSceneId Int
-  fromScene   Scene  @relation("OutgoingChoices", fields: [fromSceneId], references: [id])
+  fromScene   Scene  @relation("OutgoingChoices", fields: [fromSceneId], references: [id],onDelete: Cascade)
   toSceneId   Int
-  toScene     Scene  @relation("IncomingChoices", fields: [toSceneId], references: [id])
+  toScene     Scene  @relation("IncomingChoices", fields: [toSceneId], references: [id],onDelete: Cascade)
 }

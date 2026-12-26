@@ -121,7 +121,7 @@ async function handleSceneFormSubmit(event) {
 
       status.textContent = "Scene updated successfully.";
     } else {
-      const newScene = await request(`/api/stories/${storyId}/scenes`, {
+      await request(`/api/stories/${storyId}/scenes`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -129,7 +129,7 @@ async function handleSceneFormSubmit(event) {
         body: JSON.stringify(sceneData),
       });
 
-      window.location.href = `scene-editor.html?id=${newScene.id}&storyId=${storyId}`;
+      window.location.href = `story-editor.html?id=${storyId}`;
       return;
     }
   } catch (error) {
