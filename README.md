@@ -1,5 +1,7 @@
 **Note for the professor**: There are two parts to this readme. First is the project setup and the second is my thoughts and choices.
 
+**Link to the video presentation:** https://youtu.be/Mg4ec7RTjyo
+
 # Interactive Fiction
 
 A branching-story project built with Node.js, Express, Prisma, and SQLite.
@@ -64,7 +66,7 @@ PlayThrough needs both sceneId and storyId so that validation of the rules can h
 PlayThrough shouldn't be created when 1. the story is not there 2.the story hasn't been published and 3. there is no startingScene. Also, 3 routes seemed necessary: creating a playthrough(in storyRouter, storyController and service), fetching the latest state and connecting a choice to the playthrough(through POST)
 
 7. **Publish a story:**
-Before, I was checking the deadEnds and the starting scene (requirements to publish a story) manually. Then decided to extract the logic to validateStoryGraph in utils, since publishStory in the storyController was getting large. The function returns 2 arrays: unreachable and deadEnds.
+Before, I was checking the deadEnds and the starting scene (requirements to publish a story) manually. Then decided to extract the logic to validateStoryGraph in utils, since publishStory in the storyController was getting large. The function returns 2 arrays: unreachable and deadEnds. **Things like not having a starting scene should return 409 and not 400** because they're not a bad request(they're valid by themselves), but a conflict to project rules
 
 8. **About onDelete in relations**
 Since scenes and choices must be deleted whenever a story gets deleted, the onDelete should be a cascade here, but not when a playthrough is in process. In that case, delete should be restricted.
