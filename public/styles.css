@@ -21,7 +21,7 @@
 }
 body {
   background-color: var(--color-background);
-  padding: 16px;
+  padding: 100px 200px;
   font-family: var(--font-body);
 }
 #header-container {

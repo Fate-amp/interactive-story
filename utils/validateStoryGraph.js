@@ -15,7 +15,7 @@ export async function validateStoryGraph(id) {
     visited.add(currentScene.id);
 
     if (!currentScene.isEnding && currentScene.outgoingChoices.length === 0) {
-      deadEnds.push(currentScene.id);
+      deadEnds.push({ id: currentScene.id, title: currentScene.title });
     }
 
     currentScene.outgoingChoices.forEach((choice) => {
@@ -33,7 +33,7 @@ export async function validateStoryGraph(id) {
 
   scenes.forEach((scene) => {
     if (!visited.has(scene.id)) {
-      unreachable.push(scene.id);
+      unreachable.push({ id: scene.id, title: scene.title });
     }
   });
 

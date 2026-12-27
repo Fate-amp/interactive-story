@@ -196,11 +196,22 @@ export async function publishStory(req, res) {
     throwAppError(409, "You can't publish a story without a starting scene");
   }
   const { unreachable, deadEnds } = await validateStoryGraph(id);
-  if (unreachable.length >= 1) {
-    throwAppError(409, "You can't publish a story with unreachable scnes");
+  const validationMessages = [];
+
+  if (unreachable.length > 0) {
+    validationMessages.push(
+      `Unreachable scenes: ${unreachable.map((scene) => scene.title).join(", ")}`,
+    );
   }
-  if (deadEnds.length >= 1) {
-    throwAppError(409, "You can't publish a story with deadends");
+
+  if (deadEnds.length > 0) {
+    validationMessages.push(
+      `Dead-end scenes: ${deadEnds.map((scene) => scene.title).join(", ")}`,
+    );
+  }
+
+  if (validationMessages.length > 0) {
+    throwAppError(409, validationMessages.join("; "));
   }
   const publishedStory = await publishStoryInDatabase(id);
   res.status(200).json(publishedStory);
