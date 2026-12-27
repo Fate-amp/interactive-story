@@ -68,3 +68,13 @@ Before, I was checking the deadEnds and the starting scene (requirements to publ
 
 8. **About onDelete in relations**
 Since scenes and choices must be deleted whenever a story gets deleted, the onDelete should be a cascade here, but not when a playthrough is in process. In that case, delete should be restricted.
+
+9. **Unpublished stories can't be played!**
+According to the publish rule, a story without a start scene and with deadends shouldn't be allowed to publish. And playthroughs could only be created for published stories.
+So I decided not to show the play button for unpublished stories, keeping the rules intact
+
+
+## What hasn't been implemented
+1. **Stories page has no filtering or pagination**
+2. **Tests exist, but they don't cover the 3 rules**
+3. **Editing a story doesn't unpublish it**
