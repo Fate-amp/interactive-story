@@ -64,7 +64,7 @@ PlayThrough needs both sceneId and storyId so that validation of the rules can h
 PlayThrough shouldn't be created when 1. the story is not there 2.the story hasn't been published and 3. there is no startingScene. Also, 3 routes seemed necessary: creating a playthrough(in storyRouter, storyController and service), fetching the latest state and connecting a choice to the playthrough(through POST)
 
 7. **Publish a story:**
-There is a separate endpoint for publishing story because there were some important validations to be done before publishing: 1. that the story has a startingScene 2. that it has any scenes at all and 3. if a scene has no choices, it has to be the ending.
+Before, I was checking the deadEnds and the starting scene (requirements to publish a story) manually. Then decided to extract the logic to validateStoryGraph in utils, since publishStory in the storyController was getting large. The function returns 2 arrays: unreachable and deadEnds.
 
 8. **About onDelete in relations**
 Since scenes and choices must be deleted whenever a story gets deleted, the onDelete should be a cascade here, but not when a playthrough is in process. In that case, delete should be restricted.

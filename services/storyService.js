@@ -9,8 +9,20 @@ export async function findStoryById(id) {
       id: id,
     },
     include:{
-      scenes:true,
-      startScene:true
+      scenes:{
+        include:{
+          outgoingChoices:true
+        }
+      },
+      startScene:{
+        include:{
+          outgoingChoices:{
+            include:{
+              toScene:true
+            }
+          }
+        }
+      }
     }
   });
 }

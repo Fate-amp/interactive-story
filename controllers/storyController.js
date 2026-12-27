@@ -11,6 +11,7 @@ import {
 } from "../services/storyService.js";
 import throwAppError from "../utils/appError.js";
 import { findSceneById } from "../services/sceneService.js";
+import { validateStoryGraph } from "../utils/validateStoryGraph.js";
 
 export async function getStories(req, res) {
   const stories = await findAllStories();
@@ -192,23 +193,14 @@ export async function publishStory(req, res) {
     throwAppError(404, "Story not found");
   }
   if (!story.startScene) {
-    throwAppError(400, "You can't publish a story without a starting scene");
+    throwAppError(409, "You can't publish a story without a starting scene");
   }
-  const scenes = await findStoryScenes(id);
-
-  if (scenes.length === 0) {
-    throwAppError(400, "Cannot publish a story without scenes");
+  const { unreachable, deadEnds } = await validateStoryGraph(id);
+  if (unreachable.length >= 1) {
+    throwAppError(409, "You can't publish a story with unreachable scnes");
   }
-
-  const deadEnd = scenes.find(
-    (scene) => !scene.isEnding && scene.outgoingChoices.length === 0,
-  );
-
-  if (deadEnd) {
-    throwAppError(
-      400,
-      `Scene "${deadEnd.title}" has no choices and is not an ending`,
-    );
+  if (deadEnds.length >= 1) {
+    throwAppError(409, "You can't publish a story with deadends");
   }
   const publishedStory = await publishStoryInDatabase(id);
   res.status(200).json(publishedStory);
