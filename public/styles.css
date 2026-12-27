@@ -575,7 +575,7 @@ color:var(--color-text)
     gap: 14px;
 }
 
-#choices-container button {
+#choices-container > button {
     width: 100%;
     padding: 16px 20px;
     background-color: var(--color-olive);
@@ -590,19 +590,19 @@ color:var(--color-text)
     transition: transform 0.15s ease;
 }
 
-#choices-container button:nth-child(4n + 2) {
+#choices-container > button:nth-child(4n + 2) {
     background-color: var(--color-blue);
 }
 
-#choices-container button:nth-child(4n + 3) {
+#choices-container > button:nth-child(4n + 3) {
     background-color: var(--color-rose);
 }
 
-#choices-container button:nth-child(4n + 4) {
+#choices-container > button:nth-child(4n + 4) {
     background-color: var(--color-terracotta);
 }
 
-#choices-container button:hover {
+#choices-container > button:hover {
     transform: translate(-2px, -2px);
 }
 
